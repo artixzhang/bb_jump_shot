@@ -10,16 +10,20 @@ from isaaclab_rl.rsl_rl import RslRlOnPolicyRunnerCfg, RslRlPpoActorCriticCfg, R
 
 @configclass
 class PPORunnerCfg(RslRlOnPolicyRunnerCfg):
-    num_steps_per_env = 16
-    max_iterations = 150
-    save_interval = 50
-    experiment_name = "cartpole_direct"
+    num_steps_per_env = 64
+    max_iterations = 2000
+    save_interval = 100
+    experiment_name = "bb_jump_shot"
+    obs_groups = {
+        "policy": ["policy"],
+        "critic": ["policy", "privileged"],
+    }
     policy = RslRlPpoActorCriticCfg(
         init_noise_std=1.0,
         actor_obs_normalization=False,
         critic_obs_normalization=False,
-        actor_hidden_dims=[32, 32],
-        critic_hidden_dims=[32, 32],
+        actor_hidden_dims=[512, 512, 256],
+        critic_hidden_dims=[1024, 512, 256],
         activation="elu",
     )
     algorithm = RslRlPpoAlgorithmCfg(
@@ -31,7 +35,7 @@ class PPORunnerCfg(RslRlOnPolicyRunnerCfg):
         num_mini_batches=4,
         learning_rate=1.0e-3,
         schedule="adaptive",
-        gamma=0.99,
+        gamma=0.995,
         lam=0.95,
         desired_kl=0.01,
         max_grad_norm=1.0,
