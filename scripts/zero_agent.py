@@ -47,6 +47,17 @@ def main():
     # create environment
     env = gym.make(args_cli.task, cfg=env_cfg)
 
+    robot = env.unwrapped.scene["robot"]
+    print("\n" + "=" * 50)
+    print("body_names:")
+    print(robot.data.body_names)
+    print(f"Rigid body total: {len(robot.data.body_names)}")
+    print("=" * 50 + "\n")
+    print("joint_names:")
+    print(robot.data.joint_names)
+    print(f"DoF total: {len(robot.data.joint_names)}")
+    print("=" * 50 + "\n")
+
     # print info (this is vectorized environment)
     print(f"[INFO]: Gym observation space: {env.observation_space}")
     print(f"[INFO]: Gym action space: {env.action_space}")
